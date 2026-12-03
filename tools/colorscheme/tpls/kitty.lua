@@ -60,27 +60,27 @@ tab_title_template %q
 ]]
 
 	local content = template:format(
-		scheme.fg.common,
-		scheme.bg.common,
-		scheme.bg.common,
-		scheme.brand,
-		scheme.accents[4],
-		scheme.bg.common,
-		scheme.accents[4],
-		scheme.accents[4],
-		scheme.bg.border,
-		scheme.accents[2],
-		scheme.bg.common,
-		scheme.brand,
-		scheme.fg.muted,
-		scheme.bg.elevated,
-		scheme.bg.common,
-		scheme.bg.common,
-		scheme.brand,
-		scheme.bg.common,
-		scheme.accents[2],
-		scheme.bg.common,
-		scheme.accents[3],
+		scheme.fg.common,            -- foreground
+		scheme.bg.common,            -- background
+		scheme.fg.common,            -- selection_foreground
+		scheme.bg.active,            -- selection_background
+		scheme.brand,                -- cursor
+		scheme.bg.common,            -- cursor_text_color
+		scheme.brand,                -- url_color
+		scheme.brand,                -- active_border_color
+		scheme.bg.border,            -- inactive_border_color
+		scheme.brand,                -- bell_border_color
+		scheme.bg.common,            -- active_tab_foreground
+		scheme.brand,                -- active_tab_background
+		scheme.fg.muted,             -- inactive_tab_foreground
+		scheme.bg.elevated,          -- inactive_tab_background
+		scheme.bg.common,            -- tab_bar_background
+		scheme.brand,                -- mark1_foreground
+		scheme.bg.common,            -- mark1_background
+		scheme.fg.muted,             -- mark2_foreground
+		scheme.bg.common,            -- mark2_background
+		scheme.brand,                -- mark3_foreground
+		scheme.bg.common,            -- mark3_background
 		table.concat(ansi_lines, "\n"),
 		active_template,
 		inactive_template

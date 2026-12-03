@@ -76,7 +76,7 @@ apply_hl_map({
 	["FoldColumn"]   = { fg = fg.subtle },
 	["SignColumn"]   = { bg = "none" },
 	["MsgArea"]      = { bg = "none" },
-	["IncSearch"]    = { bg = colors.accents[4], fg = bg.common },
+	["IncSearch"]    = { bg = bg.active, fg = fg.common },
 	-- ["Substitute"] = { fg = colors.accent, bg = fg.hover },
 	["LineNr"]       = { fg = fg.subtle },
 	-- ["LineNrAbove"] = { fg = fg.subtle, bold = false },
@@ -101,10 +101,10 @@ apply_hl_map({
 	["NormalNC"]     = { bg = "none", fg = fg.muted },
 
 	["Pmenu"]        = { bg = bg.elevated, fg = fg.common },
-	["PmenuSel"]     = { bg = colors.brand, fg = colors.accents[4] },
+	["PmenuSel"]     = { bg = colors.brand, fg = bg.common },
 	["PmenuKind"]    = { bg = "none", fg = syntax.type },
 	["PmenuExtra"]   = { bg = "none", fg = fg.subtle },
-	["PmenuThumb"]   = { bg = colors.accents[4] },
+	["PmenuThumb"]   = { bg = bg.active },
 
 	-- ["ComplMatchIns"] = nil
 	-- ["PreInsert"] = nil
@@ -125,7 +125,7 @@ apply_hl_map({
 
 	["TabLine"]      = { bg = bg.elevated, fg = fg.muted },
 	["TabLineFill"]  = { bg = bg.common },
-	["TabLineSel"]   = { bg = colors.brand, fg = colors.accents[1], bold = true },
+	["TabLineSel"]   = { bg = colors.brand, fg = bg.common, bold = true },
 
 	["Title"]        = { fg = colors.brand, bold = true },
 	["Visual"]       = { bg = bg.active },
@@ -172,7 +172,7 @@ apply_hl_map({
 	["Tag"]            = { fg = syntax.type },
 	["Delimiter"]      = { fg = syntax.punctuation },
 	["SpecialComment"] = { fg = fg.subtle, italic = true },
-	["Debug"]          = { fg = colors.accents[1] },
+	["Debug"]          = { fg = role.error },
 
 	["Underlined"]     = { underline = true },
 	["Dimmed"]         = { fg = fg.subtle },
@@ -292,7 +292,7 @@ apply_hl_map({
 	["@keyword.modifier"]            = { fg = syntax.variable },
 	["@keyword.repeat"]              = { fg = syntax.keyword_flow },
 	["@keyword.return"]              = { fg = syntax.keyword_return, italic = true },
-	["@keyword.debug"]               = { fg = colors.accents[1] },
+	["@keyword.debug"]               = { fg = role.error },
 	["@keyword.exception"]           = { fg = syntax.keyword_return },
 
 	["@keyword.conditional"]         = { fg = syntax.keyword_flow },
@@ -340,9 +340,9 @@ apply_hl_map({
 	["@markup.list.checked"]         = { fg = syntax.keyword },
 	["@markup.list.unchecked"]       = { fg = syntax.keyword },
 
-	["@diff.plus"]                   = { fg = colors.accents[2] },
-	["@diff.minus"]                  = { fg = colors.accents[1] },
-	["@diff.delta"]                  = { fg = colors.accents[4] },
+	["@diff.plus"]                   = { fg = role.add },
+	["@diff.minus"]                  = { fg = role.delete },
+	["@diff.delta"]                  = { fg = role.change },
 
 	["@tag"]                         = { fg = syntax.type },
 	["@tag.builtin"]                 = { fg = syntax.type },
@@ -451,8 +451,8 @@ apply_hl_map({
 	["NeoTreeGitDeleted"]           = { fg = role.delete },
 	["NeoTreeGitUntracked"]         = { fg = role.delete },
 	["NeoTreeGitIgnored"]           = { fg = fg.muted },
-	["NeoTreeGitUnstaged"]          = { fg = colors.accents[1] },
-	["NeoTreeGitStaged"]            = { fg = colors.accents[2] },
+	["NeoTreeGitUnstaged"]          = { fg = role.warning },
+	["NeoTreeGitStaged"]            = { fg = role.add },
 	["NeoTreeGitConflict"]          = { fg = role.error, bold = true },
 })
 

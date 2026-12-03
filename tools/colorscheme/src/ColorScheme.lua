@@ -258,7 +258,6 @@ local SyntaxThemes = {
 ---@field role RoleColors           -- Role colors for diagnostics and diff
 ---@field syntax tdf.SyntaxColors   -- Syntax color Group
 ---@field candidates string[]       -- TODO: to be obsoleted
----@field accents string[]          -- TODO: to be obsoleted, use brand_palette field instead
 local ColorScheme = {
 	---@package
 	__name = "ColorScheme",
@@ -475,36 +474,9 @@ function ColorScheme.from_dominants(dominants, opts)
 		return score_a > score_b
 	end)
 
-	-- accents
-	local accents = {}
-	for _, hex in ipairs(candidates) do
-		if h.push_if_varied(accents, hex, 36, 28) and #accents >= 6 then
-			break
-		end
-	end
-
-	local accent_seed = accents[1] or sorted[math.floor(#sorted / 2)] or fg_common
-	local accent = ensure_contrast(accent_seed, bg_common)
-
-	local fallback_accents = {
-		accent,
-		ensure_contrast(mix(accent, fg_common, 0.25), bg_common, 3.0, 0.16),
-		ensure_contrast(mix(accent, bg_common, 0.25), bg_common, 2.0, 0.16),
-		ensure_contrast(mix(accent, fg_common, 0.45), bg_common, 2.4, 0.16),
-		ensure_contrast(mix(accent, bg_common, 0.45), bg_common, 1.8, 0.16),
-		ensure_contrast(mix(sorted[#sorted], bg_common, 0.35), bg_common, 3.0, 0.16),
-	}
-
-	for _, hex in ipairs(fallback_accents) do
-		if #accents >= 6 then
-			break
-		end
-		h.push_if_varied(accents, hex, 18, 12)
-	end
-
-	while #accents < 6 do
-		accents[#accents + 1] = ensure_contrast(mix(accent, fg_common, 0.12 * #accents), bg_common, 2.0, 0.16)
-	end
+	-- brand
+	local seed = candidates[1] or sorted[math.floor(#sorted / 2)] or fg_common
+	local brand = ensure_contrast(seed, bg_common)
 
 	-- new instance
 	---@diagnostic disable: assign-type-mismatch
@@ -526,9 +498,8 @@ function ColorScheme.from_dominants(dominants, opts)
 			hover  = fg_hover,
 			shadow = fg_shadow,
 		},
-		brand      = accent,
+		brand      = brand,
 		candidates = candidates,
-		accents    = accents,
 		ansi16     = nil,
 		syntax     = nil,
 	}):build_ansi16():build_syntax(opts.syntax_theme):build_role()
